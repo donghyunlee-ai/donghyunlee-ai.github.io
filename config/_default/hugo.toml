@@ -11,7 +11,7 @@ summaryLength = 30
 disableKinds = ["taxonomy", "term"]
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 20
 
 [imaging]
   anchor = "Center"

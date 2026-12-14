@@ -2,11 +2,12 @@ colorScheme = "trustworthy"
 defaultAppearance = "light"
 autoSwitchAppearance = true
 
-enableA11y = true
+enableA11y = false
 enableSearch = true
 enableCodeCopy = false
 enableStructuredBreadcrumbs = true
 highlightCurrentMenuArea = true
+smartTOC = true
 
 mainSections = ["posts"]
 disableImageOptimization = false
@@ -66,7 +67,7 @@ thumbnailAspectRatio = "1.777"
   showSummary = true
   showTableOfContents = false
   groupByYear = true
-  cardView = true
+  cardView = false
   cardViewScreenWidth = false
   constrainItemsWidth = false
 

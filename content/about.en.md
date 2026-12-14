@@ -4,10 +4,10 @@ date: 2026-07-11
 lastmod: 2026-11-22
 summary: "Donghyun Lee — professor at Hankuk University of Foreign Studies and founder of AI Korea Inc., applying trustworthy AI to high-stakes forecasting."
 ShowReadingTime: false
-ShowToc: false
+ShowToc: true
 hideMeta: true
 showReadingTime: false
-showTableOfContents: false
+showTableOfContents: true
 showAuthor: false
 showDate: false
 showDateUpdated: false

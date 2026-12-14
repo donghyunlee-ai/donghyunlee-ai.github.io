@@ -1,0 +1,15 @@
+{{ if .IsTranslated }}
+  {{ $cur := site.Language.Lang }}
+  {{ range .AllTranslations }}
+    {{ if ne .Language.Lang $cur }}
+      <a
+        href="{{ .RelPermalink }}"
+        class="lang-switch"
+        lang="{{ .Language.Params.isoCode }}"
+        hreflang="{{ .Language.Lang }}"
+        aria-label="{{ if eq .Language.Lang `en` }}Switch to English{{ else }}한국어로 전환{{ end }}">
+        {{- if eq .Language.Lang "en" -}}EN{{- else -}}한국어{{- end -}}
+      </a>
+    {{ end }}
+  {{ end }}
+{{ end }}

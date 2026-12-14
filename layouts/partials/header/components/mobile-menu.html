@@ -1,0 +1,115 @@
+{{ $isKo := eq site.Language.Lang "ko" }}
+<div class="mobile-header-actions flex items-center h-14">
+  {{ partial "header/components/translations.html" . }}
+
+  {{ if .Site.Params.enableSearch | default false }}
+    <button
+      id="search-button-mobile"
+      type="button"
+      aria-label="{{ if $isKo }}검색{{ else }}Search{{ end }}"
+      class="mobile-header-btn bf-icon-color-hover"
+      title="{{ i18n "search.open_button_title" }}">
+      {{ partial "icon.html" "search" }}
+    </button>
+  {{ end }}
+
+  {{ if .Site.Params.footer.showAppearanceSwitcher | default false }}
+    <button
+      id="appearance-switcher-mobile"
+      type="button"
+      aria-label="{{ if $isKo }}화면 테마 전환{{ else }}Toggle color scheme{{ end }}"
+      class="mobile-header-btn text-neutral-900 hover:text-primary-600 dark:text-neutral-200 dark:hover:text-primary-400">
+      <div class="flex items-center justify-center dark:hidden">
+        {{ partial "icon.html" "moon" }}
+      </div>
+      <div class="items-center justify-center hidden dark:flex">
+        {{ partial "icon.html" "sun" }}
+      </div>
+    </button>
+  {{ end }}
+
+  {{ if or .Site.Menus.main .Site.Menus.subnavigation }}
+    <button
+      id="mobile-menu-open"
+      type="button"
+      aria-label="{{ if $isKo }}메뉴 열기{{ else }}Open menu{{ end }}"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      class="mobile-header-btn bf-icon-color-hover">
+      {{ partial "icon.html" "bars" }}
+    </button>
+
+    <div
+      id="mobile-menu-dialog"
+      class="mobile-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ if $isKo }}사이트 메뉴{{ else }}Site navigation{{ end }}"
+      hidden>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        class="mobile-drawer__close bf-icon-color-hover"
+        aria-label="{{ if $isKo }}메뉴 닫기{{ else }}Close menu{{ end }}">
+        {{ partial "icon.html" "xmark" }}
+      </button>
+      <nav class="mobile-drawer__nav" aria-label="{{ if $isKo }}주요 메뉴{{ else }}Main menu{{ end }}">
+        {{ range .Site.Menus.main }}
+          {{ $isExt := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }}
+          <a
+            href="{{ .URL }}"
+            class="mobile-drawer__link bf-icon-color-hover"
+            {{ if $isExt }}target="_blank" rel="noopener noreferrer"{{ end }}
+            {{ with .Title }}title="{{ . }}"{{ end }}>
+            <span>{{ .Name | markdownify }}{{ if $isExt }}<span class="ext-arrow" aria-hidden="true">↗</span>{{ end }}</span>
+          </a>
+        {{ end }}
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        var openBtn = document.getElementById("mobile-menu-open");
+        var closeBtn = document.getElementById("mobile-menu-close");
+        var dialog = document.getElementById("mobile-menu-dialog");
+        if (!openBtn || !closeBtn || !dialog) return;
+
+        function openDrawer() {
+          dialog.hidden = false;
+          requestAnimationFrame(function () {
+            dialog.classList.add("is-open");
+          });
+          openBtn.setAttribute("aria-expanded", "true");
+          document.body.style.overflow = "hidden";
+          closeBtn.focus();
+        }
+
+        function closeDrawer(restoreFocus) {
+          dialog.classList.remove("is-open");
+          dialog.hidden = true;
+          openBtn.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+          if (restoreFocus) openBtn.focus();
+        }
+
+        openBtn.addEventListener("click", openDrawer);
+        closeBtn.addEventListener("click", function () {
+          closeDrawer(true);
+        });
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) closeDrawer(true);
+        });
+        dialog.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            closeDrawer(false);
+          });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !dialog.hidden) {
+            closeDrawer(true);
+          }
+        });
+      })();
+    </script>
+  {{ end }}
+</div>

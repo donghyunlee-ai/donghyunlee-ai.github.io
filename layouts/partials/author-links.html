@@ -1,0 +1,40 @@
+{{ $isKo := eq site.Language.Lang "ko" }}
+{{ with .Site.Params.Author.links }}
+  <div class="home-profile-links">
+    {{ range $links := . }}
+      {{ range $name, $url := $links }}
+        {{ $isEmail := eq $name "email" }}
+        {{ $label := $name | title }}
+        {{ if eq $name "email" }}
+          {{ $label = cond $isKo "이메일" "Email" }}
+        {{ else if eq $name "github" }}
+          {{ $label = "GitHub" }}
+        {{ else if eq $name "blogger" }}
+          {{ $label = cond $isKo "네이버 블로그" "Naver Blog" }}
+        {{ else if eq $name "graduation-cap" }}
+          {{ $label = cond $isKo "연구실" "Research Lab" }}
+        {{ end }}
+        <a
+          class="home-profile-link{{ if $isEmail }} email-link{{ end }}"
+          href="{{ cond $isEmail "#" ($url | safeURL) }}"
+          {{ if $isEmail }}
+            data-email="{{ $url | base64Encode }}"
+          {{ else }}
+            target="_blank"
+            rel="me noopener noreferrer"
+          {{ end }}
+          aria-label="{{ $label }}"
+          title="{{ $label }}">
+          <span class="home-profile-link__icon" aria-hidden="true">
+            {{ if eq $name "blogger" }}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            {{ else }}
+              {{ partial "icon.html" $name }}
+            {{ end }}
+          </span>
+          <span class="home-profile-link__label">{{ $label }}{{ if not $isEmail }}<span class="ext-arrow" aria-hidden="true">↗</span>{{ end }}</span>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}

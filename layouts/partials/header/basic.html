@@ -75,7 +75,7 @@
       if (!mainmenu) return;
 
       var path = window.location.pathname;
-      mainmenu.querySelectorAll("nav a[href]").forEach(function (link) {
+      document.querySelectorAll(".main-menu nav a[href], #mobile-menu-dialog nav a[href]").forEach(function (link) {
         var href = link.getAttribute("href");
         if (!href || href === "/" || href === "/en/") return;
         if (path === href || (href.slice(-1) === "/" && path.indexOf(href) === 0)) {

@@ -46,7 +46,7 @@
       <p class="home-headline">{{ . | markdownify }}</p>
     {{ end }}
     {{ .Content }}
-    <div class="home-card__links">{{ partialCached "author-links.html" . }}</div>
+    <div class="home-card__links">{{ partial "author-links.html" . }}</div>
   </div>
 </article>
 
@@ -68,8 +68,10 @@
     <ul class="home-list">
       {{ range first 3 $items }}
         <li>
-          <span class="home-list__meta"><time datetime="{{ .date }}">{{ (time.AsTime .date).Format $L.month }}</time> · {{ .kind }}</span>
-          <a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a>
+          <a class="home-row-link" href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+            <span class="home-list__meta"><time datetime="{{ .date }}">{{ (time.AsTime .date).Format $L.month }}</time> · {{ .kind }}</span>
+            <span class="home-list__title">{{ .title }}{{ if .external }}<span class="ext-arrow" aria-hidden="true">↗</span>{{ end }}</span>
+          </a>
         </li>
       {{ end }}
     </ul>
@@ -80,9 +82,12 @@
     <ul class="home-list">
       {{ range $home.made }}
         {{ with index . $lang }}
+          {{ $isExt := strings.HasPrefix .url "http" }}
           <li>
-            <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a>
-            <span class="home-list__desc">{{ .desc }}</span>
+            <a class="home-row-link" href="{{ .url }}"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>
+              <span class="home-list__title">{{ .title }}{{ if $isExt }}<span class="ext-arrow" aria-hidden="true">↗</span>{{ end }}</span>
+              <span class="home-list__desc">{{ .desc }}</span>
+            </a>
           </li>
         {{ end }}
       {{ end }}

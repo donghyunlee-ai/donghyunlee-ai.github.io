@@ -6,10 +6,10 @@ date: 2026-07-11
 lastmod: 2026-11-22
 summary: "이동현 — 한국외국어대학교 교수, 한국인공지능 주식회사 창업자. 신뢰할 수 있는 AI를 고위험 예측 현장에 적용하는 연구자."
 ShowReadingTime: false
-ShowToc: false
+ShowToc: true
 hideMeta: true
 showReadingTime: false
-showTableOfContents: false
+showTableOfContents: true
 showAuthor: false
 showDate: false
 showDateUpdated: false
