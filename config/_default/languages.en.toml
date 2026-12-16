@@ -23,6 +23,5 @@ title = "Donghyun Lee’s Trustworthy AI Notes"
   links = [
     { email = "mailto:donghyunlee.ai@gmail.com" },
     { github = "https://github.com/donghyunlee-ai" },
-    { blogger = "https://blog.naver.com/donghyunlee-ai" },
     { "graduation-cap" = "https://donghyunlee-lab.github.io/" }
   ]
