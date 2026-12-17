@@ -1031,49 +1031,49 @@ section.space-y-10 > article.post-list-item {
   transform: translateY(-1px);
 }
 
-.book-card .book-actions .buy-action {
+.book-card .book-actions .buy-action,
+.book-card .book-actions .practice-action {
   border: 1px solid rgb(var(--color-primary-800));
   background: rgb(var(--color-primary-800));
   color: rgb(var(--color-neutral));
 }
 
-.book-card .book-actions .buy-action:hover {
+.book-card .book-actions .buy-action:hover,
+.book-card .book-actions .practice-action:hover {
   border-color: rgb(var(--color-primary-600));
   background: rgb(var(--color-primary-600));
 }
 
-.book-card .book-actions .code-action,
-.book-card .book-actions .practice-action {
+.book-card .book-actions .code-action {
   border: 1px solid rgb(var(--color-primary-700));
   background: rgb(var(--color-neutral));
   color: rgb(var(--color-primary-800));
 }
 
-.book-card .book-actions .code-action:hover,
-.book-card .book-actions .practice-action:hover {
+.book-card .book-actions .code-action:hover {
   background: rgb(var(--color-primary-50));
 }
 
-.dark .book-card .book-actions .buy-action {
+.dark .book-card .book-actions .buy-action,
+.dark .book-card .book-actions .practice-action {
   border-color: #255c7a;
   background: #255c7a;
   color: #ffffff;
 }
 
-.dark .book-card .book-actions .buy-action:hover {
+.dark .book-card .book-actions .buy-action:hover,
+.dark .book-card .book-actions .practice-action:hover {
   border-color: #1d4b66;
   background: #1d4b66;
 }
 
-.dark .book-card .book-actions .code-action,
-.dark .book-card .book-actions .practice-action {
+.dark .book-card .book-actions .code-action {
   border-color: rgb(var(--color-primary-300));
   background: transparent;
   color: rgb(var(--color-neutral-100));
 }
 
-.dark .book-card .book-actions .code-action:hover,
-.dark .book-card .book-actions .practice-action:hover {
+.dark .book-card .book-actions .code-action:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -1290,17 +1290,15 @@ section.space-y-10 > article.post-list-item {
     border-inline-start-color: rgb(var(--color-neutral-600));
   }
 
-  .book-card .book-actions .buy-action {
+  .book-card .book-actions .buy-action,
+  .book-card .book-actions .practice-action,
+  .book-card .book-actions .code-action {
     flex: 1 1 100%;
   }
 
-  .book-card .book-actions .practice-action,
-  .book-card .book-actions .code-action {
-    flex: 1 1 auto;
-  }
-
   .book-card .book-actions .book-note {
-    margin-top: 0.35rem;
+    margin-top: 0.4rem;
+    line-height: 1.7;
     min-height: 0;
   }
 }
