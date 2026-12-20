@@ -1,0 +1,32 @@
+{{- $index := slice -}}
+{{- $isKo := eq site.Language.Lang "ko" -}}
+{{- range site.RegularPages -}}
+  {{- if not .Params.excludeFromSearch -}}
+    {{- $isPost := eq .Section "posts" -}}
+    {{- $sectionTitle := cond $isKo "안내" "Page" -}}
+    {{- $dateStr := "" -}}
+    {{- if $isPost -}}
+      {{- $secPage := site.GetPage "section" .Section -}}
+      {{- if $secPage -}}
+        {{- $sectionTitle = $secPage.Title | emojify -}}
+      {{- else -}}
+        {{- $sectionTitle = cond $isKo "글" "Writing" -}}
+      {{- end -}}
+      {{- if .Date -}}
+        {{- $dateStr = .Date | time.Format (site.Language.Params.dateFormat | default ":date_long") -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $summary := .Params.summary | default .Description | default .Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- $index = $index | append (dict
+      "date" $dateStr
+      "title" (.Title | emojify | plainify | htmlUnescape)
+      "section" $sectionTitle
+      "summary" $summary
+      "content" (.Plain | htmlUnescape)
+      "permalink" .RelPermalink
+      "externalUrl" .Params.externalUrl
+      "type" .Type
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

@@ -1,0 +1,30 @@
+{{ define "main" }}
+  {{ $isKo := eq site.Language.Lang "ko" }}
+  <section class="not-found" aria-labelledby="not-found-title">
+    <p class="not-found__code">404</p>
+    <h1 id="not-found-title" class="not-found__title">
+      {{- if $isKo -}}페이지를 찾을 수 없습니다{{- else -}}Page not found{{- end -}}
+    </h1>
+    <p class="not-found__desc">
+      {{- if $isKo -}}
+        주소가 바뀌었거나 없는 페이지입니다. 아래 메뉴에서 이동해 주세요.
+      {{- else -}}
+        This page may have moved or does not exist. Try one of the links below.
+      {{- end -}}
+    </p>
+    <nav class="not-found__links" aria-label="{{ if $isKo }}빠른 이동{{ else }}Quick navigation{{ end }}">
+      <a class="not-found__link not-found__link--primary" href="{{ "" | relLangURL }}">
+        {{- if $isKo -}}홈{{- else -}}Home{{- end -}}
+      </a>
+      <a class="not-found__link" href="{{ "posts/" | relLangURL }}">
+        {{- if $isKo -}}글{{- else -}}Writing{{- end -}}
+      </a>
+      <a class="not-found__link" href="{{ "books/" | relLangURL }}">
+        {{- if $isKo -}}도서{{- else -}}Books{{- end -}}
+      </a>
+      <a class="not-found__link" href="{{ if $isKo }}/practice/{{ else }}/practice/en/{{ end }}">
+        {{- if $isKo -}}코딩 테스트{{- else -}}Coding Tests{{- end -}}
+      </a>
+    </nav>
+  </section>
+{{ end }}

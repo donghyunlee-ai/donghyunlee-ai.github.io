@@ -1,0 +1,40 @@
+{{ if .Params.showPagination | default (.Site.Params.article.showPagination | default true) }}
+  {{ $isKo := eq site.Language.Lang "ko" }}
+  {{ if or .NextInSection .PrevInSection }}
+    {{ $next := .NextInSection }}
+    {{ $prev := .PrevInSection }}
+    {{ if .Params.invertPagination | default (.Site.Params.article.invertPagination | default false) }}
+      {{ $next = .PrevInSection }}
+      {{ $prev = .NextInSection }}
+    {{ end }}
+    <nav class="article-pager" aria-label="{{ if $isKo }}글 이동{{ else }}Article navigation{{ end }}">
+      <div class="article-pager__grid">
+        <div class="article-pager__slot article-pager__slot--prev">
+          {{ if $prev }}
+            <a class="article-pager__link" href="{{ $prev.RelPermalink }}">
+              <span class="article-pager__dir">&larr; {{ if $isKo }}이전 글{{ else }}Previous{{ end }}</span>
+              <span class="article-pager__title">{{ $prev.Title | emojify }}</span>
+              {{ if .Params.showDate | default (.Site.Params.article.showDate | default true) }}
+                <span class="article-pager__date">{{ partial "meta/date.html" $prev.Date }}</span>
+              {{ end }}
+            </a>
+          {{ end }}
+        </div>
+        <div class="article-pager__slot article-pager__slot--next">
+          {{ if $next }}
+            <a class="article-pager__link article-pager__link--right" href="{{ $next.RelPermalink }}">
+              <span class="article-pager__dir">{{ if $isKo }}다음 글{{ else }}Next{{ end }} &rarr;</span>
+              <span class="article-pager__title">{{ $next.Title | emojify }}</span>
+              {{ if .Params.showDate | default (.Site.Params.article.showDate | default true) }}
+                <span class="article-pager__date">{{ partial "meta/date.html" $next.Date }}</span>
+              {{ end }}
+            </a>
+          {{ end }}
+        </div>
+      </div>
+      <div class="article-pager__all">
+        <a href="{{ "posts/" | relLangURL }}">&larr; {{ if $isKo }}글 전체 목록{{ else }}All writing{{ end }}</a>
+      </div>
+    </nav>
+  {{ end }}
+{{ end }}

@@ -17,7 +17,7 @@ showPagination: false
 
 <p class="page-lead"><strong>When AI says, “Avian influenza will spread next week,”<br>how far should we trust that answer?</strong></p>
 
-My lab runs an avian influenza dashboard that shows outbreaks in Korea and worldwide, with detection forecasts for wild birds in Korea. <a href="https://hpai.kr/?lang=en">hpai.kr →</a>
+My lab runs an avian influenza dashboard that shows outbreaks in Korea and worldwide, with detection forecasts for wild birds in Korea. <a href="https://hpai.kr/?lang=en" target="_blank" rel="noopener noreferrer">hpai.kr ↗</a>
 
 I study that “how far.” My work centers on **trustworthy AI**: when predictions and simulations from AI can be trusted in high-stakes physical and social systems—and when they should be rejected. I have used deep learning to forecast problems such as algal blooms and infectious disease, where errors can be costly. More recently, I have been testing whether LLM-based synthetic agents that respond like people are valid tools for social and behavioral research.
 
@@ -31,7 +31,7 @@ I am currently developing this perspective into two Korean-language books in the
   <section class="profile-card">
     <p class="eyebrow">Education &amp; Research</p>
     <h3>Professor, Hankuk University of Foreign Studies</h3>
-    <p>I study and teach at the intersection of AI and society in the Division of Social Science &amp; AI. I earned my bachelor’s, master’s, and doctoral degrees in engineering from KAIST.<br><a class="underline" href="https://donghyunlee-lab.github.io/">Research group →</a></p>
+    <p>I study and teach at the intersection of AI and society in the Division of Social Science &amp; AI. I earned my bachelor’s, master’s, and doctoral degrees in engineering from KAIST.<br><a class="underline" href="https://donghyunlee-lab.github.io/" target="_blank" rel="noopener noreferrer">Research group ↗</a></p>
   </section>
 </div>
 

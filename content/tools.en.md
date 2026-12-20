@@ -21,6 +21,6 @@ showPagination: false
     <h3>HPAI Dashboard</h3>
     <p class="book-subtitle">HPAI outbreaks in Korea and worldwide</p>
     <p>See outbreaks in Korea and worldwide on maps and season comparisons. For wild birds in Korea, it also forecasts how many detections this season will have, when the first detection may come, and the chance of detection in each city and county.</p>
-    <p class="book-meta book-actions"><a class="buy-action" href="https://hpai.kr/?lang=en">Open hpai.kr</a></p>
+    <p class="book-meta book-actions"><a class="buy-action" href="https://hpai.kr/?lang=en" target="_blank" rel="noopener noreferrer">Open hpai.kr ↗</a></p>
   </section>
 </div>

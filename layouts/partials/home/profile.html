@@ -15,19 +15,15 @@
     {{ end }}
     {{ if $authorImage }}
       {{ $final := $authorImage }}
-      {{ $squareImage := $authorImage }}
       {{ if not (or $disableImageOptimization (eq $authorImage.MediaType.SubType "svg")) }}
         {{ $final = $authorImage.Fill (print "192x192 q" ( $.Site.Params.Author.imagequality | default "96" )) }}
-        {{ $shortSide := int (math.Min $authorImage.Width $authorImage.Height) }}
-        {{ $squareImage = $authorImage.Crop (printf "%dx%d" $shortSide $shortSide ) }}
       {{ end }}
       <img
-        class="home-card__photo"
+        class="home-card__photo nozoom"
         width="96"
         height="96"
         alt="{{ $.Site.Params.Author.name | default `Author` }}"
-        src="{{ $final.RelPermalink }}"
-        data-zoom-src="{{ $squareImage.RelPermalink }}">
+        src="{{ $final.RelPermalink }}">
     {{ end }}
   {{ end }}
   <div class="home-card__id">
